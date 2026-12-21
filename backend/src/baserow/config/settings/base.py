@@ -28,6 +28,7 @@ from baserow.config.settings.utils import (
     try_float,
     try_int,
 )
+from baserow.core.exo_connect.config import load_clerk_connect_config
 from baserow.core.telemetry.utils import otel_is_enabled
 from baserow.throttling.types import RateLimit
 from baserow.version import VERSION
@@ -1610,6 +1611,23 @@ BASEROW_LOGIN_ACTION_LOG_LIMIT = (
     RateLimit.from_string(login_action_limit_from_env)
     if login_action_limit_from_env
     else RateLimit(period_in_seconds=60 * 5, number_of_calls=1)
+)
+
+# Flow OS sign-in: Flow OS opens `/exo/connect#token=<Clerk session token>` and
+# this instance trades the verified token for a normal session, so team members
+# don't type an Exo Base password. Off unless the first three are set; setting only
+# some of them stops the server from starting.
+EXO_CLERK_JWKS_URL = os.getenv("EXO_CLERK_JWKS_URL", "").strip()
+EXO_CLERK_ISSUER = os.getenv("EXO_CLERK_ISSUER", "").strip()
+# `user_<clerk id>=<Exo Base user email>` pairs, comma-separated.
+EXO_CLERK_USERS = os.getenv("EXO_CLERK_USERS", "").strip()
+# Optional comma-separated allow-list for the token's `azp` claim.
+EXO_CLERK_AUTHORIZED_PARTIES = os.getenv("EXO_CLERK_AUTHORIZED_PARTIES", "").strip()
+load_clerk_connect_config(
+    EXO_CLERK_JWKS_URL,
+    EXO_CLERK_ISSUER,
+    EXO_CLERK_USERS,
+    EXO_CLERK_AUTHORIZED_PARTIES,
 )
 
 # Configurable thumbnails that are going to be generated when a user uploads an image
