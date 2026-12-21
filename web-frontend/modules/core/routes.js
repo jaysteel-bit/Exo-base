@@ -55,6 +55,14 @@ export const routes = [
         meta: { preventPageViewTracking: true },
       },
       {
+        // Flow OS sign-in. The Clerk token rides in the URL fragment, so it
+        // never reaches a server log.
+        name: 'exo-connect',
+        path: '/exo/connect',
+        file: path.resolve(__dirname, 'pages/exoConnect.vue'),
+        meta: { preventPageViewTracking: true },
+      },
+      {
         name: 'verify-email-address',
         path: '/verify-email-address/:token',
         file: path.resolve(__dirname, 'pages/verifyEmailAddress.vue'),
