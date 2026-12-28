@@ -477,6 +477,18 @@
     "disabledPasswordProvider": "The password authentication provider has been disabled.",
     "emailMismatchWarning": "Please note that the verified email doesn't belong to the account that you are currently using."
   },
+  "exoConnect": {
+    "title": "Signing in with Flow OS",
+    "signingIn": "Signing you in with Flow OS…",
+    "missingToken": "Open Exo Base from Flow OS to sign in.",
+    "invalidToken": "Your Flow OS session could not be verified. Reopen Exo Base from Flow OS.",
+    "notAllowed": "This Flow OS account is not allowed into Exo Base.",
+    "noActiveUser": "This Flow OS account has no active Exo Base user.",
+    "disabled": "Flow OS sign-in is not set up on this Exo Base instance.",
+    "failed": "Signing in with Flow OS failed.",
+    "usePassword": "Sign in with your Exo Base password instead",
+    "forgotPassword": "Forgot your password?"
+  },
   "emailNotVerified": {
     "title": "Email verification required",
     "description": "Please check your mailbox and click on the link to verify. Once verified, your account will be activated.",

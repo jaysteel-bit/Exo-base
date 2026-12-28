@@ -57,6 +57,17 @@ export default (client) => {
 
       return client.post('/user/', values)
     },
+    /**
+     * Flow OS sign-in: trades a Clerk session token for the same tokens and user
+     * data the password login returns, plus a safe `redirect` path.
+     */
+    exoConnect(token, next = '') {
+      return client.post(
+        '/exo/connect/',
+        { token, next },
+        { skipAuthRefresh: true }
+      )
+    },
     sendResetPasswordEmail(email) {
       return client.post('/user/send-reset-password-email/', { email })
     },

@@ -16,6 +16,7 @@ from .ai_provider import urls as ai_provider_urls
 from .applications import urls as application_urls
 from .auth_provider import urls as auth_provider_urls
 from .chat_runs import urls as chat_runs_urls
+from .exo_connect import urls as exo_connect_urls
 from .health import urls as health_urls
 from .identities import urls as identities_urls
 from .integrations import urls as integrations_urls
@@ -53,6 +54,7 @@ urlpatterns = (
         path("auth-provider/", include(auth_provider_urls, namespace="auth_provider")),
         path("two-factor-auth/", include(two_factor_urls, namespace="two_factor_auth")),
         path("user/", include(user_urls, namespace="user")),
+        path("exo/connect/", include(exo_connect_urls, namespace="exo_connect")),
         path("user-files/", include(user_files_urls, namespace="user_files")),
         path("workspaces/", include(workspace_urls, namespace="workspaces")),
         path("templates/", include(templates_urls, namespace="templates")),

@@ -60,9 +60,29 @@ Anything we want from those directories has to be either (a) licensed, or
 (b) written by us from scratch against the MIT core's public APIs. Decide
 deliberately, in writing, before any of it lands in this fork.
 
-## Sign-in plan (in progress)
+## Flow OS sign-in (2026-12-21)
 
-Team members will not get a second login. Flow OS holds the Clerk session; a
-bridge endpoint on this instance exchanges it for a Baserow session cookie
-(`jwt_token`), so the pane opens already signed in, and we can map Clerk orgs to
-Baserow workspaces for department scoping later.
+Team members don't get a second login. Flow OS opens
+`/exo/connect#token=<Clerk session token>` (optionally `&next=<same-site path>`).
+The token rides in the URL fragment, so it never reaches a server or Cloudflare
+log. The page (`web-frontend/modules/core/pages/exoConnect.vue`) strips it from
+the address bar, POSTs it to `/api/exo/connect/`, stores the returned tokens
+exactly like the password login (`auth/loginWithData`) and loads the safe `next`
+path. On failure it links to `/login` and `/forgot-password`.
+
+The backend (`baserow/core/exo_connect`, `baserow/api/exo_connect`) verifies the
+token against the Clerk JWKS (RS256, issuer, optional `azp` allow-list,
+exp/iat/iss/sub required), maps the Clerk `sub` to an Exo Base user through
+`EXO_CLERK_USERS` and signs that user in through `log_in_user`, the password
+login's own path. It is off unless `EXO_CLERK_JWKS_URL`, `EXO_CLERK_ISSUER` and
+`EXO_CLERK_USERS` are set; a partial configuration stops the backend from
+starting. Same design as Exo-Superset's `exo_clerk_sso.py`.
+
+Decisions:
+- Baserow's own two-factor step is not asked again: Clerk is the authenticator.
+- The sign-in is recorded as a password-provider sign-in, because it goes
+  through the same `log_in_user` path (so last_login and the audit entry match).
+- This is the first backend change in the fork, so the image workflow now builds
+  `backend/Dockerfile` too instead of pulling `baserow/backend` from Docker Hub.
+
+Later: map Clerk orgs to Baserow workspaces for department scoping.
